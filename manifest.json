@@ -1,0 +1,23 @@
+{
+  "name": "اوقات اذان ماهانه",
+  "short_name": "اوقات اذان",
+  "description": "دفترچه اوقات اذان ماهانه",
+  "start_url": "/azan-times/index.html",
+  "scope": "/azan-times/",
+  "display": "standalone",
+  "background_color": "#f5f5f5",
+  "theme_color": "#2c7a4b",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
