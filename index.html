@@ -9,191 +9,57 @@
   <style>
     body { font-family: Tahoma; padding: 15px; background: #f5f5f5; }
     h1 { text-align: center; color: #333; font-size: 20px; }
-
     .controls { text-align: center; margin-bottom: 12px; }
     select { padding: 8px; font-size: 15px; border: 1px solid #ccc; border-radius: 5px; }
-
-    .table-wrap {
-      overflow-x: auto;
-      overflow-y: auto;
-      max-height: 70vh;
-      background: white;
-      border-radius: 8px;
-    }
-
+    .table-wrap { overflow-x: auto; overflow-y: auto; max-height: 70vh; background: white; border-radius: 8px; }
     table { border-collapse: collapse; min-width: 300px; width: 100%; }
-
     th, td { border: 1px solid #ddd; padding: 2px; text-align: center; }
-
-    th {
-      background-color: #2c7a4b;
-      color: white;
-      font-size: 13px;
-      position: sticky;
-      top: 0;
-      z-index: 2;
-    }
-
-    thead th:first-child {
-      position: sticky;
-      top: 0;
-      left: 0;
-      z-index: 3;
-    }
-
-    .day-cell {
-      background-color: #f9f9f9;
-      font-weight: bold;
-      position: sticky;
-      left: 0;
-      z-index: 1;
-    }
-
-    input[type="time"] {
-      width: 60px;
-      padding: 1px;
-      font-size: 18px;
-      border: 1px solid #ccc;
-      border-radius: 4px;
-      text-align: center;
-      background: white;
-      font-weight: bold;
-    }
-
+    th { background-color: #2c7a4b; color: white; font-size: 13px; position: sticky; top: 0; z-index: 2; }
+    thead th:first-child { position: sticky; top: 0; left: 0; z-index: 3; }
+    .day-cell { background-color: #f9f9f9; font-weight: bold; position: sticky; left: 0; z-index: 1; }
+    input[type="time"] { width: 60px; padding: 1px; font-size: 18px; border: 1px solid #ccc; border-radius: 4px; text-align: center; background: white; font-weight: bold; }
     input[type="time"]::-webkit-calendar-picker-indicator { display: none; }
-
-    input[type="time"]:disabled {
-      background: #e8e8e8;
-      color: #666;
-      cursor: not-allowed;
-    }
-
-    input[type="time"][readonly] {
-      background: #e8e8e8;
-      color: #666;
-      cursor: not-allowed;
-    }
-
+    input[type="time"]:disabled { background: #e8e8e8; color: #666; cursor: not-allowed; }
+    input[type="time"][readonly] { background: #e8e8e8; color: #666; cursor: not-allowed; }
     .summary { text-align: center; margin: 15px 0; font-size: 16px; font-weight: bold; color: #2c7a4b; }
-
-    #saveBtn, #unlockBtn {
-      display: block;
-      width: 200px;
-      margin: 8px auto;
-      padding: 10px 20px;
-      border: none;
-      border-radius: 8px;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
-      color: white;
-      box-shadow: 0 3px 6px rgba(0,0,0,0.2);
-      transition: transform 0.15s, background 0.15s;
+    #saveBtn, #unlockBtn, #refreshBtn {
+      display: block; width: 200px; margin: 8px auto; padding: 10px 20px;
+      border: none; border-radius: 8px; font-size: 16px; font-weight: bold;
+      cursor: pointer; color: white; box-shadow: 0 3px 6px rgba(0,0,0,0.2);
     }
-
     #saveBtn { background: #2c7a4b; }
-    #saveBtn:hover { background: #21603a; transform: translateY(-2px); }
-
     #unlockBtn { background: #e67e22; }
-    #unlockBtn:hover { background: #ca6f1e; transform: translateY(-2px); }
-
+    #refreshBtn { background: #3498db; }
     #backupBtn, #restoreBtn {
-      display: block;
-      width: 260px;
-      margin: 10px auto;
-      padding: 12px 20px;
-      color: white;
-      border: none;
-      border-radius: 8px;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
-      box-shadow: 0 3px 6px rgba(0,0,0,0.2);
-      transition: transform 0.15s, background 0.15s;
+      display: block; width: 260px; margin: 10px auto; padding: 12px 20px;
+      color: white; border: none; border-radius: 8px; font-size: 16px;
+      font-weight: bold; cursor: pointer; box-shadow: 0 3px 6px rgba(0,0,0,0.2);
     }
-
     #backupBtn { background: #4a90d9; }
-    #backupBtn:hover { background: #357abd; transform: translateY(-2px); }
-
     #restoreBtn { background: #9b59b6; }
-    #restoreBtn:hover { background: #8e44ad; transform: translateY(-2px); }
-
-    #result {
-      text-align: center;
-      margin-top: 10px;
-      color: green;
-      font-weight: bold;
-      min-height: 20px;
-    }
-
-    #autoStatus {
-      text-align: center;
-      font-size: 13px;
-      color: #888;
-      margin-top: 5px;
-      min-height: 18px;
-    }
-
+    #result { text-align: center; margin-top: 10px; color: green; font-weight: bold; min-height: 20px; }
+    #autoStatus { text-align: center; font-size: 13px; color: #888; margin-top: 5px; min-height: 18px; }
+    #syncStatus { text-align: center; font-size: 13px; margin: 5px 0; padding: 8px; border-radius: 5px; }
     #passwordOk, #passwordCancel {
-      display: inline-block;
-      padding: 10px 24px;
-      margin: 6px;
-      font-size: 15px;
-      font-weight: bold;
-      color: white;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      box-shadow: 0 3px 6px rgba(0,0,0,0.2);
-      transition: transform 0.15s, background 0.15s;
+      display: inline-block; padding: 10px 24px; margin: 6px; font-size: 15px;
+      font-weight: bold; color: white; border: none; border-radius: 8px; cursor: pointer;
     }
-
     #passwordOk { background: #27ae60; }
-    #passwordOk:hover { background: #1e8449; transform: translateY(-2px); }
-
     #passwordCancel { background: #e74c3c; }
-    #passwordCancel:hover { background: #c0392b; transform: translateY(-2px); }
-
-    #passwordError {
-      color: red;
-      margin: 5px 0;
-      min-height: 18px;
-      font-size: 14px;
+    #passwordError { color: red; margin: 5px 0; min-height: 18px; font-size: 14px; }
+    #confirmYes, #confirmNo {
+      padding: 12px 28px; border: none; border-radius: 8px;
+      font-size: 16px; font-weight: bold; margin: 6px; cursor: pointer; color: white;
     }
-
-    #confirmYes {
-      background: #27ae60;
-      color: white;
-      padding: 12px 28px;
-      border: none;
-      border-radius: 8px;
-      font-size: 16px;
-      font-weight: bold;
-      margin: 6px;
-      cursor: pointer;
-      box-shadow: 0 3px 6px rgba(0,0,0,0.2);
-      transition: transform 0.15s, background 0.15s;
-    }
-    #confirmYes:hover { background: #1e8449; transform: translateY(-2px); }
-
-    #confirmNo {
-      background: #e74c3c;
-      color: white;
-      padding: 12px 28px;
-      border: none;
-      border-radius: 8px;
-      font-size: 16px;
-      font-weight: bold;
-      margin: 6px;
-      cursor: pointer;
-      box-shadow: 0 3px 6px rgba(0,0,0,0.2);
-      transition: transform 0.15s, background 0.15s;
-    }
-    #confirmNo:hover { background: #c0392b; transform: translateY(-2px); }
+    #confirmYes { background: #27ae60; }
+    #confirmNo { background: #e74c3c; }
   </style>
 </head>
 <body>
   <h1>اوقات اذان ماهانه</h1>
+
+  <p id="syncStatus">⚠️ در حال اتصال...</p>
+  <button id="refreshBtn">🔄 بروزرسانی از ابر</button>
 
   <div class="controls">
     <label>ماه: </label>
@@ -263,6 +129,15 @@
   <script>
     const PASSWORD = "9332";
 
+  
+    const BIN_ID = "6b2ed5c120bef432c745790c";
+    const MASTER_KEY = "$2a$10$X4I925NlJsrUZYFz7V9h6uRSAW3eUkPiMdX1We//yCYPecgaO4F7i";
+    const BIN_URL = "https://api.jsonbin.io/v3/b/" + BIN_ID;
+
+    let syncReady = false;
+    let lastSyncTime = null;
+    let cloudSaveTimer = null;
+
     let monthSelect = document.getElementById("monthSelect");
     let tbody = document.getElementById("tbody");
     let saveBtn = document.getElementById("saveBtn");
@@ -299,7 +174,7 @@
       unlockBtn.style.display = locked ? "block" : "none";
     }
 
-    function saveMonth(month, silent) {
+    function collectMonthData(month) {
       let days = getMonthDays(month);
       let data = {};
       for (let d = 1; d <= days; d++) {
@@ -309,12 +184,162 @@
         }
         data["d" + d] = arr;
       }
+      return data;
+    }
+
+    function saveMonth(month, silent) {
+      let data = collectMonthData(month);
       localStorage.setItem("azan_m" + month, JSON.stringify(data));
+
       if (!silent) {
         document.getElementById("result").innerHTML = "ذخیره شد!";
         setTimeout(function() {
           document.getElementById("result").innerHTML = "";
         }, 2000);
+      }
+    }
+
+    function scheduleCloudSave(month) {
+      if (cloudSaveTimer) clearTimeout(cloudSaveTimer);
+      cloudSaveTimer = setTimeout(function() {
+        saveToCloud(month);
+      }, 4000);
+    }
+
+    async function fetchBin() {
+      try {
+        const res = await fetch(BIN_URL + "/latest", {
+          headers: { "X-Master-Key": MASTER_KEY },
+          cache: "no-store"
+        });
+        if (!res.ok) return null;
+        const json = await res.json();
+        return json.record || {};
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function putBin(data) {
+      try {
+        const res = await fetch(BIN_URL, {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Master-Key": MASTER_KEY
+          },
+          body: JSON.stringify(data)
+        });
+        return res.ok;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function saveToCloud(month) {
+      try {
+        let data = collectMonthData(month);
+        let bin = await fetchBin();
+        if (!bin) bin = {};
+        bin["azan_m" + month] = data;
+        let ok = await putBin(bin);
+        if (ok) {
+          syncReady = true;
+          lastSyncTime = new Date();
+          updateSyncStatus();
+        }
+      } catch (e) {
+        console.log("خطا در ذخیره ابری:", e);
+      }
+    }
+
+    async function pullFromCloud(showMessage) {
+      try {
+        let bin = await fetchBin();
+        if (!bin) {
+          syncReady = false;
+          updateSyncStatus();
+          return;
+        }
+        let changed = false;
+        for (let m = 1; m <= 12; m++) {
+          if (bin["azan_m" + m]) {
+            let cloudStr = JSON.stringify(bin["azan_m" + m]);
+            let localStr = localStorage.getItem("azan_m" + m);
+            if (cloudStr !== localStr) {
+              localStorage.setItem("azan_m" + m, cloudStr);
+              changed = true;
+            }
+          }
+        }
+        if (changed) buildTable();
+        syncReady = true;
+        lastSyncTime = new Date();
+        updateSyncStatus();
+        if (showMessage) {
+          document.getElementById("result").innerHTML = "بروزرسانی شد!";
+          setTimeout(function() {
+            document.getElementById("result").innerHTML = "";
+          }, 2000);
+        }
+      } catch (e) {
+        console.log("خطا در دریافت ابری:", e);
+      }
+    }
+
+    async function initialSync() {
+      try {
+        let bin = await fetchBin();
+        if (!bin) bin = {};
+        let cloudHasData = false;
+        for (let m = 1; m <= 12; m++) {
+          if (bin["azan_m" + m] && Object.keys(bin["azan_m" + m]).length > 0) {
+            cloudHasData = true;
+            break;
+          }
+        }
+        if (cloudHasData) {
+          for (let m = 1; m <= 12; m++) {
+            if (bin["azan_m" + m]) {
+              localStorage.setItem("azan_m" + m, JSON.stringify(bin["azan_m" + m]));
+            }
+          }
+          buildTable();
+        } else {
+          let newBin = {};
+          let hasLocal = false;
+          for (let m = 1; m <= 12; m++) {
+            let local = localStorage.getItem("azan_m" + m);
+            if (local) {
+              try {
+                newBin["azan_m" + m] = JSON.parse(local);
+                hasLocal = true;
+              } catch (e) {}
+            }
+          }
+          if (hasLocal) {
+            await putBin(newBin);
+          }
+        }
+        syncReady = true;
+        lastSyncTime = new Date();
+        updateSyncStatus();
+      } catch (e) {
+        console.log("خطا در sync اولیه:", e);
+      }
+    }
+
+    function updateSyncStatus() {
+      let status = document.getElementById("syncStatus");
+      if (syncReady) {
+        let timeStr = lastSyncTime ? lastSyncTime.toLocaleTimeString("fa-IR") : "";
+        status.innerHTML = "☁️ همگام‌سازی فعال — آخرین: " + timeStr;
+        status.style.background = "#d4edda";
+        status.style.color = "#155724";
+      } else {
+        status.innerHTML = "⚠️ همگام‌سازی غیرفعال";
+        status.style.background = "#f8d7da";
+        status.style.color = "#721c24";
       }
     }
 
@@ -384,6 +409,7 @@
       let month = Number(monthSelect.value);
       saveMonth(month, true);
       autoStatus.innerHTML = "💾 ذخیره خودکار: " + new Date().toLocaleTimeString("fa-IR");
+      scheduleCloudSave(month);
     });
 
     tbody.addEventListener("focusin", function(e) {
@@ -403,6 +429,7 @@
       let month = Number(monthSelect.value);
       saveMonth(month, false);
       setLocked(true);
+      scheduleCloudSave(month);
     });
 
     unlockBtn.addEventListener("click", function() {
@@ -441,6 +468,10 @@
       if (event.key === "Enter") {
         document.getElementById("passwordOk").click();
       }
+    });
+
+    document.getElementById("refreshBtn").addEventListener("click", function() {
+      pullFromCloud(true);
     });
 
     document.getElementById("backupBtn").addEventListener("click", function() {
@@ -499,17 +530,20 @@
       reader.readAsText(file);
     });
 
+    document.addEventListener("visibilitychange", function() {
+      if (document.visibilityState === "visible") {
+        pullFromCloud(false);
+      }
+    });
+
     buildTable();
+    initialSync();
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", function() {
         navigator.serviceWorker.register("service-worker.js")
-          .then(function() {
-            console.log("Service Worker ثبت شد");
-          })
-          .catch(function(error) {
-            console.log("خطا در ثبت Service Worker: " + error);
-          });
+          .then(function() { console.log("Service Worker ثبت شد"); })
+          .catch(function(error) { console.log("خطا:", error); });
       });
     }
   </script>
